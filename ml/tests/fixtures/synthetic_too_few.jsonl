@@ -1,0 +1,8 @@
+{"shot_id": "synthetic-1-000", "brewed_at": "2026-01-01T07:30:00Z", "bean_id": "synthetic-bean", "setup_id": "synthetic-setup", "grind": "11", "finer": "lower", "dose_g": 17.8, "target_yield_g": 37.7, "seconds": 38.0}
+{"shot_id": "synthetic-1-001", "brewed_at": "2026-01-02T07:30:00Z", "bean_id": "synthetic-bean", "setup_id": "synthetic-setup", "grind": "11.5", "finer": "lower", "dose_g": 18.0, "target_yield_g": 35.7, "seconds": 32.1}
+{"shot_id": "synthetic-1-002", "brewed_at": "2026-01-03T07:30:00Z", "bean_id": "synthetic-bean", "setup_id": "synthetic-setup", "grind": "12", "finer": "lower", "dose_g": 18.1, "target_yield_g": 37.4, "seconds": 32.5}
+{"shot_id": "synthetic-1-003", "brewed_at": "2026-01-04T07:30:00Z", "bean_id": "synthetic-bean", "setup_id": "synthetic-setup", "grind": "12.5", "finer": "lower", "dose_g": 18.2, "target_yield_g": 35.7, "seconds": 27.2}
+{"shot_id": "synthetic-1-004", "brewed_at": "2026-01-05T07:30:00Z", "bean_id": "synthetic-bean", "setup_id": "synthetic-setup", "grind": "13", "finer": "lower", "dose_g": 18.2, "target_yield_g": 33.5, "seconds": 19.9}
+{"shot_id": "synthetic-1-005", "brewed_at": "2026-01-06T07:30:00Z", "bean_id": "synthetic-bean", "setup_id": "synthetic-setup", "grind": "11", "finer": "lower", "dose_g": 17.8, "target_yield_g": 38.2, "seconds": 39.0}
+{"shot_id": "synthetic-1-006", "brewed_at": "2026-01-07T07:30:00Z", "bean_id": "synthetic-bean", "setup_id": "synthetic-setup", "grind": "11.5", "finer": "lower", "dose_g": 18.2, "target_yield_g": 33.7, "seconds": 30.9}
+{"shot_id": "synthetic-1-007", "brewed_at": "2026-01-08T07:30:00Z", "bean_id": "synthetic-bean", "setup_id": "synthetic-setup", "grind": "12", "finer": "lower", "dose_g": 18.3, "target_yield_g": 35.4, "seconds": 30.1}

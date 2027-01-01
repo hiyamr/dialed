@@ -1,0 +1,49 @@
+name: Deploy
+
+# Started by hand. To require approval, add reviewers to the "production" environment in the repository settings.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: diff shows what would change; deploy applies it
+        type: choice
+        options: [diff, deploy]
+        default: diff
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency: deploy-production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    env:
+      CONTEXT: >-
+        -c alertEmail=${{ vars.ALERT_EMAIL }}
+        -c domainName=${{ vars.DOMAIN_NAME }}
+        -c certificateArn=${{ vars.CERTIFICATE_ARN }}
+        -c aiEnabled=${{ vars.AI_ENABLED }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm typecheck && pnpm test
+      - run: pnpm build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: dialed-${{ github.run_id }}
+
+      - run: pnpm --filter @dialed/infra run diff DialedData DialedIdentity DialedApp $CONTEXT
+      - if: inputs.mode == 'deploy'
+        run: pnpm --filter @dialed/infra run deploy DialedData DialedIdentity DialedApp --require-approval never $CONTEXT

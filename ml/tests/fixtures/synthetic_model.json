@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "runId": "synthetic-fixture",
+  "trainedAt": "2026-01-01T00:00:00+00:00",
+  "intercept": 29.913750000000007,
+  "numeric": {
+    "dose": {
+      "mean": 17.986250000000002,
+      "scale": 0.182854963017141
+    },
+    "yield": {
+      "mean": 35.96875,
+      "scale": 1.4804217093450092
+    },
+    "grindBySetup": {
+      "synthetic-setup": {
+        "mean": -12.0,
+        "scale": 0.7071067811865476
+      }
+    }
+  },
+  "coef": {
+    "dose": 0.44365857048825674,
+    "yield": 2.1180233044645482,
+    "grind": 4.231843568327007,
+    "bean": {
+      "synthetic-bean": 0.0
+    },
+    "setup": {
+      "synthetic-setup": 0.0
+    },
+    "label": {}
+  },
+  "metrics": {
+    "n_train": 80,
+    "n_holdout": 20,
+    "baseline_mae": 1.688,
+    "candidate_mae": 0.492
+  },
+  "selfcheck": [
+    {
+      "input": {
+        "beanId": "synthetic-bean",
+        "setupId": "synthetic-setup",
+        "grind": "12",
+        "doseG": 18.3,
+        "yieldG": 37.9,
+        "finer": "lower"
+      },
+      "seconds": 33.438016
+    },
+    {
+      "input": {
+        "beanId": "synthetic-bean",
+        "setupId": "synthetic-setup",
+        "grind": "12.5",
+        "doseG": 17.8,
+        "yieldG": 36.3,
+        "finer": "lower"
+      },
+      "seconds": 26.943405
+    },
+    {
+      "input": {
+        "beanId": "synthetic-bean",
+        "setupId": "synthetic-setup",
+        "grind": "13",
+        "doseG": 17.7,
+        "yieldG": 37.8,
+        "finer": "lower"
+      },
+      "seconds": 25.854444
+    }
+  ]
+}

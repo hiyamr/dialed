@@ -1,0 +1,30 @@
+{
+  "name": "@dialed/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/local/server.ts",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "train:local": "tsx src/local/train.ts",
+    "coffees": "tsx src/local/coffees.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1186.0",
+    "@aws-sdk/client-dynamodb": "^3.1186.0",
+    "@aws-sdk/client-s3": "^3.1186.0",
+    "@aws-sdk/client-sqs": "^3.1186.0",
+    "@aws-sdk/client-ssm": "^3.1186.0",
+    "@aws-sdk/lib-dynamodb": "^3.1186.0",
+    "@aws-sdk/util-dynamodb": "^3.996.10",
+    "@dialed/core": "workspace:*",
+    "@opentelemetry/api": "^1.10.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.164",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15"
+  }
+}

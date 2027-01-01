@@ -1,0 +1,7 @@
+{
+  "app": "npx tsx bin/dialed.ts",
+  "context": {
+    "@aws-cdk/core:target-partitions": ["aws"],
+    "@aws-cdk/core:defaultCrossStackReferences": "strong"
+  }
+}

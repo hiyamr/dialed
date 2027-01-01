@@ -1,0 +1,30 @@
+{
+  "name": "dialed",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "e2e": "playwright test",
+    "synth": "pnpm --filter @dialed/web build && pnpm --filter @dialed/infra synth",
+    "train:local": "pnpm --filter @dialed/api train:local",
+    "coffees": "pnpm --filter @dialed/api coffees",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm synth && pnpm e2e",
+    "deploy": "pnpm --filter @dialed/web build && pnpm --filter @dialed/infra run deploy"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.65.2",
+    "turbo": "^2.11.14",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
